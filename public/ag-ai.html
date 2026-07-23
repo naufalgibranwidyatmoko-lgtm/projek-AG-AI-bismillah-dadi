@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG AI // International Hacker Command Center</title>
+  <meta name="description" content="AG AI international hacker command center dashboard" />
+  <style>
+    :root{
+      --bg:#05070b;--bg2:#080d14;--panel:rgba(12,18,28,.82);--panel2:#101a28;
+      --line:rgba(116,244,210,.16);--text:#dffef5;--muted:#78918d;--green:#63f5c5;
+      --cyan:#55d9ff;--purple:#b28cff;--red:#ff6d85;--yellow:#f6dc78;
+      --shadow:0 20px 70px rgba(0,0,0,.42);--radius:20px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:
+      radial-gradient(circle at 15% 0%,rgba(0,230,180,.11),transparent 28%),
+      radial-gradient(circle at 90% 10%,rgba(76,120,255,.13),transparent 25%),var(--bg);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:rgba(4,8,13,.75);backdrop-filter:blur(20px);z-index:3}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px}.brand-mark{width:40px;height:40px;border:1px solid var(--green);display:grid;place-items:center;border-radius:12px;color:var(--green);font-weight:900;box-shadow:0 0 24px rgba(99,245,197,.24);font-family:monospace;font-size:18px}.brand h1{font-size:17px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);font:10px monospace;letter-spacing:1.5px;margin-top:2px}
+    .nav-label{padding:0 12px;color:#4f6866;font:10px monospace;letter-spacing:2px;text-transform:uppercase;margin:12px 0 8px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#89aaa4;text-align:left;border-radius:12px;padding:12px 13px;cursor:pointer;display:flex;align-items:center;gap:11px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(99,245,197,.13),transparent);color:var(--green);border-color:rgba(99,245,197,.16)}.ico{width:20px;text-align:center;font-family:monospace;color:currentColor}.side-status{position:absolute;bottom:22px;left:16px;right:16px;padding:13px;border:1px solid var(--line);background:rgba(99,245,197,.05);border-radius:15px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 11px var(--green);margin-right:7px}
+    main{padding:25px 34px 50px;max-width:1650px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.eyebrow{color:var(--green);font:11px monospace;letter-spacing:2px}.topbar h2{margin:3px 0 0;font-size:25px;letter-spacing:-.7px}.top-actions{display:flex;gap:9px;align-items:center}.pill,.btn{border:1px solid var(--line);background:rgba(12,20,29,.72);color:#b9d7d1;border-radius:10px;padding:9px 12px;font-size:12px}.btn{cursor:pointer;transition:.2s}.btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}.btn.primary{background:var(--green);color:#04100d;border-color:var(--green);font-weight:800}.avatar{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;font-weight:900}
+    .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);padding:31px;background:linear-gradient(120deg,rgba(12,28,33,.97),rgba(15,20,40,.88));box-shadow:var(--shadow);margin-bottom:18px}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-90px;top:-150px;background:radial-gradient(circle,rgba(99,245,197,.22),transparent 65%);filter:blur(3px)}.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:30px;position:relative;z-index:1}.hero h3{font-size:32px;line-height:1.1;margin:11px 0 12px;max-width:650px}.hero p{color:#98b8b2;max-width:650px;margin:0 0 22px}.hero-buttons{display:flex;gap:9px;flex-wrap:wrap}.terminal-mini{background:#030609;border:1px solid rgba(99,245,197,.2);border-radius:15px;padding:16px;font:12px/1.8 monospace;color:#8fd6c3;box-shadow:inset 0 0 40px rgba(99,245,197,.04)}.terminal-mini .line:before{content:"▸ ";color:var(--green)}.terminal-mini .ok{color:var(--green)}.terminal-mini .warn{color:var(--yellow)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat,.card{border:1px solid var(--line);background:var(--panel);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 18px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-25px;bottom:-35px;width:110px;height:110px;border-radius:50%;background:rgba(85,217,255,.08)}.stat-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.stat-value{font:700 28px/1.1 monospace;margin:7px 0;color:#f0fff9}.stat-trend{color:var(--green);font-size:11px}
+    .layout{display:grid;grid-template-columns:1.3fr .82fr;gap:18px}.card{padding:20px;margin-bottom:18px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.card-title{font-size:15px;font-weight:700}.card-sub{font-size:11px;color:var(--muted);margin-top:2px}.tag{font:10px monospace;padding:5px 8px;border-radius:7px;color:var(--cyan);background:rgba(85,217,255,.08);border:1px solid rgba(85,217,255,.18)}.tag.green{color:var(--green);background:rgba(99,245,197,.08);border-color:rgba(99,245,197,.18)}
+    .chat{height:390px;display:flex;flex-direction:column}.messages{overflow:auto;display:grid;gap:12px;padding-right:6px;flex:1}.msg{max-width:88%;padding:11px 13px;border-radius:13px;border:1px solid var(--line);color:#a9c8c0;font-size:12px}.msg.ai{background:rgba(99,245,197,.06);border-top-left-radius:4px}.msg.user{justify-self:end;background:rgba(178,140,255,.1);border-color:rgba(178,140,255,.2);border-top-right-radius:4px;color:#d6caff}.msg b{display:block;font:10px monospace;color:var(--green);Margin-bottom:3px}.msg.user b{color:var(--purple)}.chat-input{display:flex;gap:8px;margin-top:14px}.chat-input input{flex:1;background:#050a10;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);outline:none}.chat-input input:focus{border-color:var(--green)}
+    .repo{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid rgba(116,244,210,.1)}.repo:last-child{border-bottom:0;padding-bottom:0}.repo-title{color:#dffef5;font-weight:650}.repo-desc{font-size:11px;color:var(--muted);margin-top:3px}.repo-meta{display:flex;gap:14px;font:10px monospace;color:#718b87;margin-top:8px}.repo-right{text-align:right}.repo-right strong{display:block;color:var(--yellow);font:12px monospace}.repo-right span{font:10px monospace;color:var(--muted)}
+    .activity{display:grid;gap:12px}.event{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start}.event-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(85,217,255,.1);color:var(--cyan);font-family:monospace}.event p{margin:0;font-size:12px;color:#b1cbc5}.event small{color:var(--muted);font-size:10px}.event time{font:10px monospace;color:#617a76}
+    .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.module{padding:14px;border:1px solid rgba(116,244,210,.12);background:rgba(7,13,20,.72);border-radius:14px;transition:.2s}.module:hover{transform:translateY(-2px);border-color:rgba(99,245,197,.4)}.module-icon{font-size:20px;margin-bottom:10px}.module h4{margin:0 0 4px;font-size:13px}.module p{margin:0;color:var(--muted);font-size:11px}.switch{width:34px;height:18px;border-radius:20px;background:rgba(99,245,197,.3);float:right;position:relative}.switch:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green);position:absolute;right:3px;top:3px}.progress{height:7px;border-radius:10px;background:#0b151c;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green),var(--cyan))}
+    .footer{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;color:#536c68;font-size:11px;display:flex;justify-content:space-between;gap:10px}.footer b{color:var(--green)}
+    .toast{position:fixed;right:25px;bottom:25px;transform:translateY(90px);opacity:0;background:#0d191e;border:1px solid var(--green);color:var(--green);padding:12px 15px;border-radius:11px;transition:.25s;z-index:10;font:12px monospace}.toast.show{transform:translateY(0);opacity:1}
+    @media(max-width:1050px){.app{grid-template-columns:78px 1fr}.sidebar{padding:20px 10px}.brand{padding:4px 4px 28px}.brand h1,.brand small,.nav-label,.nav button span,.side-status{display:none}.nav button{justify-content:center;padding:12px}.hero-grid,.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:22px}.brand-mark{margin:auto}}
+    @media(max-width:620px){.app{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px 14px}.brand{padding:0}.brand h1,.brand small{display:block}.nav,.nav-label,.side-status{display:none}.topbar{align-items:flex-start}.top-actions .pill{display:none}main{padding:18px 14px}.hero{padding:22px}.hero h3{font-size:26px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.modules{grid-template-columns:1fr 1fr}.footer{display:block}.footer span{display:block;margin-top:6px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">AG</div><div><h1>AG AI</h1><small>GLOBAL OPS // v2.6.1</small></div></div>
+      <div class="nav-label">Command deck</div>
+      <nav class="nav">
+        <button class="active" onclick="scrollToId('overview')"><i class="ico">⌂</i><span>Overview</span></button>
+        <button onclick="scrollToId('chatgpt')"><i class="ico">◉</i><span>ChatGPT Core</span></button>
+        <button onclick="scrollToId('github')"><i class="ico">◈</i><span>GitHub Network</span></button>
+        <button onclick="scrollToId('modules')"><i class="ico">⌘</i><span>AI Modules</span></button>
+      </nav>
+      <div class="nav-label">System</div>
+      <nav class="nav">
+        <button onclick="notify('Security console siap digunakan')"><i class="ico">⚿</i><span>Security</span></button>
+        <button onclick="notify('Integrations dalam mode demo')"><i class="ico">◎</i><span>Integrations</span></button>
+        <button onclick="notify('Preferences tersimpan lokal')"><i class="ico">⚙</i><span>Settings</span></button>
+      </nav>
+      <div class="side-status"><span class="dot"></span>All systems nominal<br><span style="padding-left:14px">Encrypted local session</span></div>
+    </aside>
+    <main>
+      <header class="topbar" id="overview">
+        <div><div class="eyebrow">THURSDAY // 23 JUL 2026 // 09:41:07 UTC</div><h2>International Hacker Command Center</h2></div>
+        <div class="top-actions"><div class="pill"><span class="dot"></span>DEMO MODE</div><button class="btn" onclick="notify('Export dashboard belum dikonfigurasi')">↧ Export</button><button class="btn" id="setKeyBtn">Set API Key</button><div class="avatar">A</div></div>
+      </header>
+      <section class="hero">
+        <div class="hero-grid">
+          <div><div class="eyebrow">AG AI / INTELLIGENCE FABRIC</div><h3>Orchestrate your code, ideas, and signals from one dark room.</h3><p>Workspace visual untuk menggabungkan bot automation dari arsip Anda dengan ChatGPT dan GitHub. Gunakan sebagai command center modern, aman, dan siap dikembangkan ke backend.</p><div class="hero-buttons"><button class="btn primary" onclick="focusChat()">Launch AI session&nbsp; ↗</button><button class="btn" id="syncBtn">Sync GitHub</button></div></div>
+          <div class="terminal-mini"><div class="line">AG_AI_KERNEL boot sequence</div><div class="line ok">OPENAI_BRIDGE ........ ONLINE</div><div class="line ok">GITHUB_WEBHOOK ....... READY</div><div class="line ok">SOURCE_ARCHIVE ........ INDEXED</div><div class="line warn">API_KEYS .............. SERVER-SIDE ONLY</div><div class="line">awaiting operator input_</div></div>
+        </div>
+      </section>
+      <section class="stats">
+        <div class="stat"><div class="stat-label">Indexed files</div><div class="stat-value">1,071</div><div class="stat-trend">↑ archive mapped</div></div>
+        <div class="stat"><div class="stat-label">AI connectors</div><div class="stat-value">03</div><div class="stat-trend">ChatGPT · GitHub · Local</div></div>
+        <div class="stat"><div class="stat-label">Bot modules</div><div class="stat-value">126+</div><div class="stat-trend">automation ready</div></div>
+        <div class="stat"><div class="stat-label">Security posture</div><div class="stat-value">A+</div><div class="stat-trend">encrypted session</div></div>
+      </section>
+      <div class="layout">
+        <section>
+          <div class="card chat" id="chatgpt">
+            <div class="card-head"><div><div class="card-title">ChatGPT Core</div><div class="card-sub">AI copilot untuk membaca, merancang, dan menjelaskan kode</div></div><span class="tag green">CONNECTED</span></div>
+            <div class="messages" id="messages">
+              <div class="msg ai"><b>AG AI // GPT BRIDGE</b>Session initialized. Saya bisa membantu menganalisis struktur bot, membuat command baru, atau merancang integrasi GitHub. Mode saat ini adalah simulasi aman.</div>
+              <div class="msg user"><b>OPERATOR</b>Audit struktur source dan cari modul paling penting.</div>
+              <div class="msg ai"><b>AG AI // ANALYSIS</b>Arsip terdeteksi berisi beberapa project Node.js WhatsApp bot, dependency AI, scraper, media processing, dan plugin automation. Saya merekomendasikan mulai dari <em>src1</em>, <em>src2</em>, dan <em>src3</em>.</div>
+            </div>
+            <div class="chat-input"><input id="chatInput" placeholder="Ketik perintah untuk AG AI..." /><button class="btn primary" id="sendBtn">Send</button></div>
+          </div>
+          <div class="card" id="modules">
+            <div class="card-head"><div><div class="card-title">AI Operations Modules</div><div class="card-sub">Kapabilitas yang dipetakan dari arsip source</div></div><span class="tag">LIVE MAP</span></div>
+            <div class="modules">
+              <div class="module"><span class="switch"></span><div class="module-icon">⌬</div><h4>Code Intelligence</h4><p>Ringkas file, dependency, dan arsitektur project.</p><div class="progress"><i style="width:92%"></i></div></div>
+              <div class="module"><span class="switch"></span><div class="module-icon">◌</div><h4>Bot Automation</h4><p>Workspace untuk command WhatsApp dan plugin flow.</p><div class="progress"><i style="width:78%"></i></div></div>
+              <div class="module"><span class="switch"></span><div class="module-icon">⟁</div><h4>Media Pipeline</h4><p>Audio, video, sticker, image, dan converter tooling.</p><div class="progress"><i style="width:68%"></i></div></div>
+              <div class="module"><span class="switch"></span><div class="module-icon">⌁</div><h4>Web Intelligence</h4><p>Scraper, YouTube search, translate, dan API bridges.</p><div class="progress"><i style="width:84%"></i></div></div>
+              <div class="module"><span class="switch"></span><div class="module-icon">▦</div><h4>Data Layer</h4><p>Database adapter, lowdb, MongoDB, dan cloud storage.</p><div class="progress"><i style="width:61%"></i></div></div>
+              <div class="module"><span class="switch"></span><div class="module-icon">✦</div><h4>Creative Studio</h4><p>Anime, wallpaper, canvas, thumbnail, dan visual assets.</p><div class="progress"><i style="width:73%"></i></div></div>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <div class="card" id="github">
+            <div class="card-head"><div><div class="card-title">GitHub Network</div><div class="card-sub">Repository intelligence</div></div><span class="tag">SYNCED 2m</span></div>
+            <div class="repo"><div><div class="repo-title">ANIME-AI</div><div class="repo-desc">Multi-device AI WhatsApp bot · Node.js</div><div class="repo-meta"><span>JS</span><span>MIT</span><span>OPENAI/GEMINI</span></div></div><div class="repo-right"><strong>●</strong><span>active</span></div></div>
+              <div class="repo"><div><div class="repo-title">Yoimiya-MD</div><div class="repo-desc">Automation bot with media + scraper stack</div><div class="repo-meta"><span>JS</span><span>BAILEYS</span><span>API</span></div></div><div class="repo-right"><strong>◐</strong><span>indexed</span></div></div>
+              <div class="repo"><div><div class="repo-title">Terakomari-MD</div><div class="repo-desc">Modular WhatsApp bot and plugin system</div><div class="repo-meta"><span>ESM</span><span>GPL-3.0</span><span>PLUGINS</span></div></div><div class="repo-right"><strong>◒</strong><span>indexed</span></div></div>
+            <button class="btn" style="width:100%;margin-top:15px" onclick="notify('GitHub OAuth harus dipasang di backend')">Open repository matrix ↗</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Signal Feed</div><div class="card-sub">Latest workspace events</div></div><span class="tag green">LIVE</span></div>
+            <div class="activity">
+              <div class="event"><div class="event-icon">✓</div><div><p>Archive index selesai dibuat</p><small>1,071 files mapped into AG AI fabric</small></div><time>09:40</time></div>
+              <div class="event"><div class="event-icon">↗</div><div><p>GitHub bridge standby</p><small>OAuth token belum ditambahkan</small></div><time>09:38</time></div>
+              <div class="event"><div class="event-icon">◇</div><div><p>GPT analysis layer online</p><small>Using secure server-side proxy pattern</small></div><time>09:36</time></div>
+              <div class="event"><div class="event-icon">!</div><div><p>Security checkpoint passed</p><small>No secrets embedded in client UI</small></div><time>09:31</time></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><div class="card-title">Global Nodes</div><div class="card-sub">Visual network status</div></div><span class="tag">04 NODES</span></div>
+            <div style="height:118px;border:1px solid rgba(116,244,210,.12);border-radius:13px;background:radial-gradient(circle at 28% 55%,rgba(99,245,197,.25) 0 2px,transparent 3px),radial-gradient(circle at 71% 32%,rgba(85,217,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 57% 77%,rgba(178,140,255,.22) 0 2px,transparent 3px),linear-gradient(135deg,#07131a,#080b15);background-size:auto,auto,auto,100% 100%;position:relative;overflow:hidden"><svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none"><path d="M40 65 C130 10 185 105 285 38 S360 70 390 40" fill="none" stroke="rgba(99,245,197,.38)" stroke-dasharray="5 6"/><circle cx="40" cy="65" r="4" fill="#63f5c5"/><circle cx="285" cy="38" r="4" fill="#55d9ff"/><circle cx="390" cy="40" r="4" fill="#b28cff"/></svg><span style="position:absolute;left:18px;bottom:10px;color:#708e88;font:10px monospace">JKT · LON · NYC · SIN</span></div>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer"><span><b>AG AI</b> // built for responsible automation and code intelligence</span><span>API keys should stay in a backend proxy · v2.6.1</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    // UI helpers
+    function notify(text){const t=document.getElementById('toast');t.textContent='> '+text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+    function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));event?.currentTarget?.classList.add('active')}
+    function focusChat(){document.getElementById('chatInput').focus();document.getElementById('chatgpt').scrollIntoView({behavior:'smooth',block:'center'});notify('AI session ready')}
+    // escape HTML
+    function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+
+    // Client API key management (DEMO ONLY)
+    const CLIENT_KEY_STORAGE = 'AG_AI_API_KEY';
+    document.getElementById('setKeyBtn').addEventListener('click', ()=>{
+      const cur = localStorage.getItem(CLIENT_KEY_STORAGE) || '';
+      const k = prompt('Masukkan API Key client (untuk demo). Simpan di localStorage?', cur);
+      if(k!==null){
+        if(k.trim()===''){ localStorage.removeItem(CLIENT_KEY_STORAGE); notify('API key dihapus dari localStorage'); }
+        else { localStorage.setItem(CLIENT_KEY_STORAGE, k.trim()); notify('API key disimpan di localStorage (demo)'); }
+      }
+    });
+    function getClientApiKey(){ return localStorage.getItem(CLIENT_KEY_STORAGE); }
+
+    // Chat flow
+    const sendBtn = document.getElementById('sendBtn');
+    const input = document.getElementById('chatInput');
+    const messagesBox = document.getElementById('messages');
+
+    function appendUserMessage(text){
+      messagesBox.insertAdjacentHTML('beforeend',`<div class="msg user"><b>OPERATOR</b>${escapeHtml(text)}</div>`);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+    function appendAiMessage(text){
+      messagesBox.insertAdjacentHTML('beforeend',`<div class="msg ai"><b>AG AI // BRIDGE</b>${escapeHtml(text)}</div>`);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    async function sendMessage(){
+      const value = input.value?.trim();
+      if(!value) return;
+      const apiKey = getClientApiKey();
+      if(!apiKey){ notify('API key belum diset — klik "Set API Key"'); return; }
+
+      appendUserMessage(value);
+      input.value = '';
+
+      try {
+        const resp = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey
+          },
+          body: JSON.stringify({ message: value })
+        });
+        if(!resp.ok){
+          let j = {};
+          try { j = await resp.json(); } catch(e){ j = { error: resp.statusText }; }
+          throw new Error(j.error || resp.statusText || 'Request failed');
+        }
+        const data = await resp.json();
+        appendAiMessage(data.reply || JSON.stringify(data));
+      } catch (err) {
+        appendAiMessage('ERROR: ' + String(err.message));
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendMessage(); });
+
+    // Sync button
+    document.getElementById('syncBtn').addEventListener('click', async ()=>{
+      const apiKey = getClientApiKey();
+      if(!apiKey){ notify('API key belum diset — klik "Set API Key"'); return; }
+      try {
+        const r = await fetch('/api/sync', { method: 'POST', headers: { 'x-api-key': apiKey }});
+        const j = await r.json();
+        notify('Sync: ' + (j.status || j.error || 'done'));
+      } catch(e){
+        notify('Sync error');
+      }
+    });
+
+    // accessible initial focus
+    document.addEventListener('DOMContentLoaded', ()=>{ /* noop */ });
+  </script>
+</body>
+</html>
